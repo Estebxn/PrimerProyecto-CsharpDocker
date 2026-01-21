@@ -1,0 +1,19 @@
+services:
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql_db
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Docker810740.
+    ports:
+      - "1433:1433"
+
+  api:
+    build: .
+    container_name: dotnet_api
+    ports:
+      - "5000:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=database;Database=TiendaDb;User Id=sa;Password=Docker810740.;TrustServerCertificate=True
+    depends_on:
+      - database
